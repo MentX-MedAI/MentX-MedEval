@@ -1,0 +1,24 @@
+benchmark: mentx_grounding
+description: "MentX-Grounding-Bench benchmark: T1 single-image lesion localization & negative retention (214q) + T2 longitudinal follow-up (84q)"
+tasks:
+  t1_localization:
+    samples: mentx_grounding/t1_localization/samples.jsonl
+    references: mentx_grounding/t1_localization/references.jsonl
+    media_root: mentx_grounding
+    generation:
+      temperature: 0.0
+      seed: 42
+      max_tokens: 2048
+      enable_thinking: false
+  t2_followup:
+    samples: mentx_grounding/t2_followup/samples.jsonl
+    references: mentx_grounding/t2_followup/references.jsonl
+    media_root: mentx_grounding
+    generation:
+      temperature: 0.0
+      seed: 42
+      max_tokens: 4096
+      top_p: 1.0
+      presence_penalty: 0.0
+      repetition_penalty: 1.0
+      enable_thinking: false

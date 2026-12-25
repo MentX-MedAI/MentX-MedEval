@@ -1,0 +1,12 @@
+benchmark: medsg
+description: "MedSG-Bench cross-image grounding (9,630 questions (official full), T1-T8 with T8 calibration)"
+tasks:
+  medsg:
+    samples: medsg/samples.jsonl
+    references: medsg/references.jsonl
+    media_root: medsg
+    generation:
+      temperature: 0.0
+      seed: 42
+      max_tokens: 1024
+      enable_thinking: false

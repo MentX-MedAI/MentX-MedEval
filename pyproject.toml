@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mentx-medeval"
+version = "0.2.0"
+description = "Unified evaluation toolkit for medical lesion grounding (MentX-Grounding-Bench, MedSG-Bench, and External OOD clinical cohorts)."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0",
+    "numpy>=1.24",
+    "PyYAML>=6.0",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+hf = ["huggingface_hub>=0.23"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mentx-grounding-eval = "grounding.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["grounding*"]
+exclude = ["grounding.tests*"]
+
+[tool.setuptools.package-data]
+grounding = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["grounding/tests"]
+pythonpath = ["."]
+
+[project.urls]
+Homepage = "https://github.com/MentX-MedAI/MentX-MedEval"
+Repository = "https://github.com/MentX-MedAI/MentX-MedEval"
+Dataset = "https://huggingface.co/datasets/MentX-MedAI/MentX-Grounding-Bench"
+Model = "https://huggingface.co/MentX-MedAI/MentX-MedGround-9B"

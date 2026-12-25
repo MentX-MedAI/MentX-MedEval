@@ -1,0 +1,12 @@
+benchmark: external_ood
+description: "External out-of-domain clinical grounding cohorts (mask-to-bbox Hungarian mIoU; images supplied locally via --data-dir)"
+tasks:
+  external_ood:
+    samples: external_ood/samples.jsonl
+    references: external_ood/references.jsonl
+    media_root: external_ood
+    generation:
+      temperature: 0.0
+      seed: 42
+      max_tokens: 2048
+      enable_thinking: false
